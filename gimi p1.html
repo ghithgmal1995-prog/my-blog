@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدونتي الاكترونيه</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#333;
+    padding:10px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:3fr 1fr;
+    gap:20px;
+}
+
+.posts{
+    display:grid;
+    gap:20px;
+}
+
+.post{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.post img{
+    width:100%;
+    border-radius:10px;
+}
+
+.post h2{
+    margin:15px 0;
+}
+
+.sidebar{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+.search-box{
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:10px;
+}
+
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>مدونتي الإلكترونية</h1>
+    <p>مرحباً بكم في موقعي</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#">المقالات</a></li>
+        <li><a href="#">الأقسام</a></li>
+        <li><a href="#">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <main class="posts">
+
+        <article class="post">
+            <img src="https://picsum.photos/800/400" alt="">
+            <h2>عنوان المقال الأول</h2>
+            <p>
+                هذا نص تجريبي للمقال الأول. يمكنك استبداله بالمحتوى الحقيقي.
+            </p>
+        </article>
+
+        <article class="post">
+            <img src="https://picsum.photos/801/400" alt="">
+            <h2>عنوان المقال الثاني</h2>
+            <p>
+                هذا نص تجريبي للمقال الثاني داخل المدونة.
+            </p>
+        </article>
+
+    </main>
+
+    <aside class="sidebar">
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="ابحث...">
+        </div>
+
+        <h3>عن المدونة</h3>
+        <p>
+            مدونة شخصية لنشر المقالات والأخبار.
+        </p>
+
+        <hr><br>
+
+        <h3>الأقسام</h3>
+        <ul>
+            <li>تقنية</li>
+            <li>علوم</li>
+            <li>ثقافة</li>
+            <li>أخبار</li>
+        </ul>
+
+    </aside>
+
+</div>
+
+<footer>
+    جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+document.getElementById("search").addEventListener("keyup", function(){
+    let value = this.value.toLowerCase();
+    let posts = document.querySelectorAll(".post");
+
+    posts.forEach(post=>{
+        let text = post.innerText.toLowerCase();
+
+        if(text.includes(value)){
+            post.style.display="block";
+        }else{
+            post.style.display="none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
